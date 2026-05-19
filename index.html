@@ -1,140 +1,501 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chá de Revelação - Cangaço</title>
+    <title>ArtMaster - Curso de Desenho Artístico para Iniciantes</title>
     <link rel="stylesheet" href="style.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Montserrat:wght@300;400;600&family=Cinzel:wght@400;700&display=swap"
-        rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
-    <!-- Overlay for Autoplay -->
-    <div id="overlay" class="overlay">
-        <div class="overlay-content">
-            <h2 class="cinzel">Você foi convidado!</h2>
-            <button id="openInvitation" class="btn btn-primary">Abrir Convite 🌵</button>
+    <!-- ==================== HOME PAGE (PÚBLICA) ==================== -->
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span>ArtMaster</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#modulos">Módulos</a></li>
+                <li><a href="#preco">Preço</a></li>
+                <li><button class="btn-login" onclick="showPage('login')">Entrar</button></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Aprenda a desenhar do <span class="highlight">zero absoluto</span></h1>
+                <p class="hero-subtitle">Domine técnicas profissionais de desenho artístico com aulas passo a passo, mesmo que você nunca tenha segurado um lápis antes.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-large" onclick="showPage('checkout')">
+                        Assine por R$ 49,99/mês
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <p class="hero-note"><i class="fas fa-check-circle"></i> Sem fidelidade • Cancele quando quiser</p>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="artwork-showcase">
+                    <div class="artwork-card">
+                        <div class="artwork-placeholder">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                    </div>
+                    <div class="artwork-card floating">
+                        <div class="artwork-placeholder">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                    </div>
+                    <div class="artwork-card floating-delayed">
+                        <div class="artwork-placeholder">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <h2 class="section-title">Por que escolher o ArtMaster?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Acesso Imediato</h3>
+                    <p>Comece a aprender agora mesmo! Tenha acesso instantâneo a todos os módulos e aulas assim que assinar.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Comunidade Exclusiva</h3>
+                    <p>Faça parte de uma comunidade de artistas iniciantes e experientes. Troque experiências e receba apoio.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Feedback do Professor</h3>
+                    <p>Receba orientações personalizadas e feedbacks detalhados dos seus desenhos diretamente do instrutor.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <h3>Aulas Novas Todo Mês</h3>
+                    <p>Conteúdo sempre atualizado com novas técnicas, desafios e projetos para manter sua evolução constante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grade de Módulos (Preview) -->
+    <section class="modules" id="modulos">
+        <div class="container">
+            <h2 class="section-title">Cronograma das Aulas</h2>
+            <p class="section-subtitle">Uma jornada completa do básico ao avançado</p>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-number">01</div>
+                    <div class="module-content">
+                        <h3>Introdução aos Traços</h3>
+                        <p>Aprenda os fundamentos do desenho: postura, empunhadura do lápis e exercícios de controle motor.</p>
+                        <ul class="module-lessons">
+                            <li><i class="fas fa-play-circle"></i> Materiais básicos</li>
+                            <li><i class="fas fa-play-circle"></i> Exercícios de aquecimento</li>
+                            <li><i class="fas fa-play-circle"></i> Linhas e formas geométricas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">02</div>
+                    <div class="module-content">
+                        <h3>Luz e Sombra</h3>
+                        <p>Domine as técnicas de sombreamento para dar volume e realismo aos seus desenhos.</p>
+                        <ul class="module-lessons">
+                            <li><i class="fas fa-play-circle"></i> Teoria da luz</li>
+                            <li><i class="fas fa-play-circle"></i> Escala de valores</li>
+                            <li><i class="fas fa-play-circle"></i> Sombreamento em esferas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">03</div>
+                    <div class="module-content">
+                        <h3>Anatomia Básica</h3>
+                        <p>Entenda as proporções do corpo humano e aprenda a desenhar figuras realistas.</p>
+                        <ul class="module-lessons">
+                            <li><i class="fas fa-play-circle"></i> Proporções do rosto</li>
+                            <li><i class="fas fa-play-circle"></i> Estrutura corporal</li>
+                            <li><i class="fas fa-play-circle"></i> Mãos e pés</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">04</div>
+                    <div class="module-content">
+                        <h3>Perspectiva e Profundidade</h3>
+                        <p>Crie cenários e ambientes com profundidade usando técnicas de perspectiva.</p>
+                        <ul class="module-lessons">
+                            <li><i class="fas fa-play-circle"></i> Perspectiva de 1 ponto</li>
+                            <li><i class="fas fa-play-circle"></i> Perspectiva de 2 pontos</li>
+                            <li><i class="fas fa-play-circle"></i> Elementos naturais</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preço / Checkout Preview -->
+    <section class="pricing" id="preco">
+        <div class="container">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Assinatura Premium</h3>
+                    <div class="price">
+                        <span class="currency">R$</span>
+                        <span class="amount">49,99</span>
+                        <span class="period">/mês</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Acesso ilimitado a todas as aulas</li>
+                    <li><i class="fas fa-check"></i> Comunidade exclusiva de alunos</li>
+                    <li><i class="fas fa-check"></i> Feedback personalizado do professor</li>
+                    <li><i class="fas fa-check"></i> Aulas novas todo mês</li>
+                    <li><i class="fas fa-check"></i> Certificado de conclusão</li>
+                    <li><i class="fas fa-check"></i> Suporte prioritário</li>
+                </ul>
+                <button class="btn btn-primary btn-full" onclick="showPage('checkout')">
+                    Começar Agora
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <p class="pricing-guarantee"><i class="fas fa-shield-alt"></i> 7 dias de garantia ou seu dinheiro de volta</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fas fa-palette"></i>
+                    <span>ArtMaster</span>
+                </div>
+                <p>Sua jornada artística começa aqui.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Contato</a>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ArtMaster. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== PÁGINA DE LOGIN / CADASTRO ==================== -->
+    
+    <div class="page-overlay" id="login-page">
+        <div class="auth-container">
+            <button class="close-btn" onclick="showPage('home')">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-palette"></i>
+                        <span>ArtMaster</span>
+                    </div>
+                    <h2>Bem-vindo de volta!</h2>
+                    <p>Faça login para acessar suas aulas</p>
+                </div>
+                
+                <form class="auth-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Lembrar de mim</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueci minha senha</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>ou</span>
+                </div>
+                
+                <button class="btn btn-outline btn-full" onclick="toggleAuthMode()">
+                    <i class="fas fa-user-plus"></i>
+                    Criar nova conta
+                </button>
+            </div>
         </div>
     </div>
 
-    <div class="invitation-container">
-        <!-- Decoration: Leaves -->
-        <img src="assets/leaves.png" alt="Decorative Leaves" class="leaf leaf-top-left">
-        <img src="assets/leaves.png" alt="Decorative Leaves" class="leaf leaf-top-right">
-        <img src="assets/leaves.png" alt="Decorative Leaves" class="leaf leaf-bottom-left">
-        <img src="assets/leaves.png" alt="Decorative Leaves" class="leaf leaf-bottom-right">
-
-        <main class="content">
-            <!-- Central Illustration -->
-            <div class="illustration-wrapper">
-                <div class="outfits-container">
-                    <img src="assets/outfit_boy.png" alt="Cangaço Boy" class="outfit-item">
-                    <img src="assets/outfit_girl.png" alt="Cangaço Girl" class="outfit-item">
+    <!-- ==================== ÁREA DO ALUNO (PRIVADA) ==================== -->
+    
+    <div class="dashboard-overlay" id="dashboard-page">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-palette"></i>
+                        <span>ArtMaster</span>
+                    </div>
+                    <button class="sidebar-close" onclick="showPage('home')">
+                        <i class="fas fa-times"></i>
+                    </button>
                 </div>
-            </div>
-
-            <!-- Names -->
-            <div class="names-section">
-                <h1 class="name">José Henrique</h1>
-                <span class="separator">ou</span>
-                <h1 class="name">Maria Helena</h1>
-            </div>
-
-            <!-- Invitational Text -->
-            <p class="invite-text">
-                Estamos preparando um dia especial para fazer essa descoberta,<br>
-                e você está convidado para fazer parte desse momento.
-            </p>
-
-            <!-- Event Details -->
-            <div class="details-section">
-                <div class="date-time">
-                    <p class="date">07 de Fevereiro</p>
-                    <p class="time">15h00</p>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-video"></i>
+                        <span>Aulas</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-folder"></i>
+                        <span>Módulos</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Comunidade</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificados</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-user"></i>
+                        <span>Minha Conta</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Suporte</span>
+                    </a>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name">Aluno ArtMaster</span>
+                            <span class="user-plan">Premium</span>
+                        </div>
+                    </div>
+                    <button class="btn-logout" onclick="showPage('home')">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
                 </div>
-                <p class="address">Rua Aimorés 187, Conceição, Diadema - SP</p>
-            </div>
-
-            <!-- Actions -->
-            <div class="actions">
-                <a href="https://maps.google.com/?q=Rua+Aimores+187+Diadema" target="_blank" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <path
-                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                    </svg>
-                    Ver Localização
-                </a>
-                <a href="https://wa.me/5511959403999?text=Olá!+Confirmo+minha+presença+no+Chá+de+Revelação!"
-                    target="_blank" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <path
-                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                    </svg>
-                    Confirmar Presença
-                </a>
-            </div>
-        </main>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Video Player Area -->
+                <div class="video-section">
+                    <div class="video-player">
+                        <div class="video-placeholder">
+                            <i class="fas fa-play-circle"></i>
+                            <p>Clique para reproduzir a aula</p>
+                        </div>
+                        <div class="video-controls">
+                            <div class="progress-bar">
+                                <div class="progress"></div>
+                            </div>
+                            <div class="controls-buttons">
+                                <button><i class="fas fa-play"></i></button>
+                                <button><i class="fas fa-volume-up"></i></button>
+                                <button><i class="fas fa-cog"></i></button>
+                                <button><i class="fas fa-expand"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-info">
+                        <div class="video-header">
+                            <div>
+                                <h1 class="video-title">Introdução aos Materiais Básicos</h1>
+                                <p class="video-subtitle">Módulo 1 • Aula 1</p>
+                            </div>
+                            <button class="btn btn-secondary" onclick="toggleComplete(this)">
+                                <i class="far fa-check-circle"></i>
+                                Marcar como concluída
+                            </button>
+                        </div>
+                        <div class="video-description">
+                            <h3>Descrição da Aula</h3>
+                            <p>Nesta aula introdutória, vamos conhecer todos os materiais necessários para começar sua jornada no desenho artístico. Você aprenderá sobre diferentes tipos de lápis, papéis, borrachas e outros acessórios essenciais.</p>
+                            <div class="video-tags">
+                                <span class="tag">#iniciante</span>
+                                <span class="tag">#materiais</span>
+                                <span class="tag">#fundamentos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Playlist / Lesson List -->
+                <div class="playlist-section">
+                    <h3>Próximas Aulas</h3>
+                    <div class="playlist">
+                        <div class="playlist-item completed">
+                            <div class="item-status">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Boas-vindas ao curso</h4>
+                                <p>Conheça a plataforma e o método</p>
+                            </div>
+                            <span class="item-duration">5:30</span>
+                        </div>
+                        <div class="playlist-item active">
+                            <div class="item-status">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Introdução aos Materiais Básicos</h4>
+                                <p>Tipos de lápis, papéis e acessórios</p>
+                            </div>
+                            <span class="item-duration">15:45</span>
+                        </div>
+                        <div class="playlist-item">
+                            <div class="item-status">
+                                <i class="far fa-circle"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Postura e Empunhadura</h4>
+                                <p>Como segurar o lápis corretamente</p>
+                            </div>
+                            <span class="item-duration">12:20</span>
+                        </div>
+                        <div class="playlist-item">
+                            <div class="item-status">
+                                <i class="far fa-circle"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Exercícios de Aquecimento</h4>
+                                <p>Prepare sua mão para desenhar</p>
+                            </div>
+                            <span class="item-duration">18:00</span>
+                        </div>
+                        <div class="playlist-item">
+                            <div class="item-status">
+                                <i class="far fa-circle"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Linhas Retas e Curvas</h4>
+                                <p>Controle e precisão nos traços</p>
+                            </div>
+                            <span class="item-duration">20:15</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
     </div>
 
-    <!-- Background Music -->
-    <audio id="bgMusic" loop>
-        <source src="Anunciação _ Alceu Valença _ Instrumental _ Anna Murakawa _ Violino Cover [N6k_h0EhRUg].mp3"
-            type="audio/mpeg">
-        Seu navegador não suporta áudio.
-    </audio>
+    <!-- ==================== PÁGINA DE CHECKOUT ==================== -->
+    
+    <div class="page-overlay" id="checkout-page">
+        <div class="checkout-container">
+            <button class="close-btn" onclick="showPage('home')">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="checkout-card">
+                <div class="checkout-header">
+                    <h2>Finalize sua assinatura</h2>
+                    <p>Comece sua jornada artística hoje mesmo</p>
+                </div>
+                
+                <div class="checkout-summary">
+                    <div class="summary-item">
+                        <span>Assinatura Premium Mensal</span>
+                        <span>R$ 49,99</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span class="total-amount">R$ 49,99/mês</span>
+                    </div>
+                </div>
+                
+                <form class="checkout-form" onsubmit="handleCheckout(event)">
+                    <div class="form-group">
+                        <label for="checkout-email">E-mail</label>
+                        <input type="email" id="checkout-email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-card">Número do Cartão</label>
+                        <input type="text" id="checkout-card" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkout-expiry">Validade</label>
+                            <input type="text" id="checkout-expiry" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-cvv">CVV</label>
+                            <input type="text" id="checkout-cvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-name">Nome no Cartão</label>
+                        <input type="text" id="checkout-name" placeholder="COMO NO CARTÃO">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full btn-large">
+                        Assinar por R$ 49,99/mês
+                        <i class="fas fa-lock"></i>
+                    </button>
+                    
+                    <div class="checkout-security">
+                        <p><i class="fas fa-shield-alt"></i> Pagamento 100% seguro</p>
+                        <p><i class="fas fa-undo"></i> 7 dias de garantia</p>
+                        <p><i class="fas fa-times-circle"></i> Cancele quando quiser</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
-    <button id="musicToggle" class="music-fab" aria-label="Toggle Music">
-        <svg id="playIcon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-            <path d="M8 5v14l11-7z" />
-        </svg>
-        <svg id="pauseIcon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-        </svg>
-    </button>
-
-    <script>
-        const music = document.getElementById('bgMusic');
-        const toggle = document.getElementById('musicToggle');
-        const playIcon = document.getElementById('playIcon');
-        const pauseIcon = document.getElementById('pauseIcon');
-        const overlay = document.getElementById('overlay');
-        const openBtn = document.getElementById('openInvitation');
-        let isPlaying = false;
-
-        function playMusic() {
-            music.play().then(() => {
-                playIcon.style.display = 'none';
-                pauseIcon.style.display = 'block';
-                isPlaying = true;
-            }).catch(e => console.error("Erro ao tocar áudio:", e));
-        }
-
-        function pauseMusic() {
-            music.pause();
-            playIcon.style.display = 'block';
-            pauseIcon.style.display = 'none';
-            isPlaying = false;
-        }
-
-        openBtn.addEventListener('click', () => {
-            overlay.style.opacity = '0';
-            setTimeout(() => {
-                overlay.style.display = 'none';
-                playMusic();
-            }, 500);
-        });
-
-        toggle.addEventListener('click', () => {
-            if (isPlaying) {
-                pauseMusic();
-            } else {
-                playMusic();
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
-
 </html>
